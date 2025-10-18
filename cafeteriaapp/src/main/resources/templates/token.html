@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Food Token</title>
+  <style>
+    body {
+      background: #fff;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+    }
+    .token-container {
+      position: relative;
+      width: 100vw;
+      max-width: 1100px;
+      margin: 100px auto;
+      height: 400px;
+      background: #fff;
+    }
+    .token-image {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 16px;
+    }
+    .token-number-box {
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #f0303b;
+      color: #fff;
+      border-radius: 20px;
+      padding: 18px 44px;
+      font-size: 1.8rem;
+      font-weight: 500;
+      box-shadow: 0 4px 16px rgba(200,0,0,0.12);
+      text-align: center;
+      letter-spacing: 4px;
+    }
+    .customer-name {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.3rem;
+      color: #2c2c2c;
+      padding: 8px 16px;
+      font-weight: 500;
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      .token-container {
+        height: 300px;
+      }
+      .customer-name {
+        font-size: 0.5rem;
+        padding: 5px 15px;
+      }
+      .token-number-box {
+        font-size: 1.5rem;
+        padding: 10px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div th:replace="fragments/header :: serveSmartHeader"></div>
+  <div class="token-container">
+    <img th:src="@{/images/tokenimg.jpg}" alt="Food Token" class="token-image" />
+    <div class="customer-name" th:text="'Name: ' + ${username}">Name: John</div>
+    <div class="token-number-box" th:text="'Token No: ' + ${token}">Token No: 123</div>
+  </div>
+  <script>
+  const token = /*[[${token}]]*/ '123';  // Inject the token value (Thymeleaf syntax example)
+
+  const checkIntervalMs = 5000; // Check every 5 seconds
+
+  async function checkOrderStatus() {
+    try {
+      const response = await fetch(`/orders/status/${token}`);
+      const served = await response.json();
+      if (served) {
+        alert('You may collect your order');
+        clearInterval(pollingInterval);
+        // Optional: redirect or update UI here
+      }
+    } catch (error) {
+      console.error('Error checking order status:', error);
+    }
+  }
+
+  const pollingInterval = setInterval(checkOrderStatus, checkIntervalMs);
+</script>
+</body>
+</html>

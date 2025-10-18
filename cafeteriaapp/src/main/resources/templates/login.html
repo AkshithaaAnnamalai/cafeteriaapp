@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serve Smart Login</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+    body {
+      margin: 0; padding: 0; height: 100vh;
+      background: url('/images/food.jpg') no-repeat center center/cover;
+      display: flex; justify-content: center; align-items: center; position: relative;
+    }
+      body::before { content: ""; position: absolute; inset: 0;
+      background: rgba(0,0,0,0.4); backdrop-filter: blur(6px);
+    }
+    .container {
+      position: relative; background: rgba(255,255,255,0.95);
+      padding: 30px 40px; border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3); width: 350px; z-index: 2;
+    }
+    h1 { text-align: center; color: black; font-size: 28px; margin-bottom: 25px; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; }
+    select, input {
+      width: 100%; padding: 10px; margin-bottom: 15px;
+      border-radius: 8px; border: 1px solid #ccc; font-size: 15px;
+    }
+    button {
+      width: 100%; background-color: #c9643e; color: white;
+      border: none; padding: 12px; border-radius: 8px;
+      font-weight: bold; font-size: 16px; cursor: pointer;
+    }
+    button:hover { background-color: #8c462b; }
+    #message { margin-top: 10px; text-align: center; font-weight: bold; color: red; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Serve Smart</h1>
+    <form method="post" th:action="@{/login}">
+      <label for="role">Login As:</label>
+      <select id="role" name="role" onchange="toggleFields()">
+       <option value="">-- Select Role --</option>
+       <option value="student">Student</option>
+       <option value="admin">Admin</option>
+    </select>
+    <div id="studentField" class="hidden">
+      <label for="studentName">Student Name</label>
+      <input type="text" id="studentName" name="studentName" placeholder="Enter Your Name">
+    </div>
+    <div id="adminField" class="hidden">
+      <label for="adminPassword">Admin Password</label>
+      <input type="password" id="adminPassword" name="adminPassword" placeholder="Enter Admin Password">
+    </div>
+    <button type="submit">Login</button>
+    <div id="message" th:if="${error}" th:text="${error}"></div>
+  </form>
+</div>
+<script>
+function toggleFields() {
+  var role = document.getElementById('role').value;
+  document.getElementById('studentField').classList.toggle('hidden', role !== 'student');
+  document.getElementById('adminField').classList.toggle('hidden', role !== 'admin');
+  document.getElementById('message').textContent = '';
+}
+window.onload = toggleFields;
+</script>
+</body>
+</html>
